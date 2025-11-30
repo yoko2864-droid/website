@@ -1,0 +1,1986 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>塑膠回收查詢 - 環保資源分類指南</title>
+
+
+
+
+    <!-- Font Awesome 圖示 -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+          integrity="sha512-p/+1JQ8qVHtV6nRvWmvMRGsiE9zraFMvx6bMpiKFFitvolG/G5hgbf+5Q5e0siJmq9hw3rroWAt4EAsC0ay4dw=="
+          crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        :root {
+            --primary: #2E7D32;
+            --primary-light: #E8F5E9;
+            --primary-dark: #1B5E20;
+            --gray-light: #F5F5F5;
+            --gray: #EEEEEE;
+            --text: #333333;
+            --text-light: #757575;
+            --success: #4CAF50;
+            --warning: #FFC107;
+            --danger: #F44336;
+            --white: #FFFFFF;
+            --shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft JhengHei", "PingFang TC", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: var(--primary-light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* header */
+        header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 24px 16px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        header h1 {
+            font-size: 2.1rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        header p {
+            max-width: 720px;
+            margin: 0 auto;
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* 搜尋區 */
+        .search-section {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 24px 20px;
+            margin-top: 24px;
+            box-shadow: var(--shadow);
+        }
+
+        .search-section h2 {
+            font-size: 1.3rem;
+            margin-bottom: 18px;
+            text-align: center;
+            color: var(--primary-dark);
+        }
+
+        .search-container {
+            display: flex;
+            gap: 10px;
+            max-width: 640px;
+            margin: 0 auto 16px;
+        }
+
+        #search-input {
+            flex: 1;
+            padding: 12px 14px;
+            border-radius: 8px;
+            border: 2px solid var(--gray);
+            font-size: 0.95rem;
+            transition: border-color 0.2s;
+        }
+
+        #search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .btn {
+            padding: 12px 18px;
+            border-radius: 8px;
+            border: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background-color: var(--gray);
+            color: var(--text);
+        }
+
+        .btn-secondary:hover {
+            background-color: #dddddd;
+            transform: translateY(-1px);
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 8px;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-group label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .filter-select {
+            padding: 6px 10px;
+            font-size: 0.9rem;
+            border-radius: 6px;
+            border: 1px solid var(--gray);
+            background-color: var(--white);
+        }
+
+        /* 結果區 */
+        .results-section {
+            margin-top: 32px;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            margin-bottom: 16px;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .item-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 18px 18px 16px;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--primary);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .item-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--gray);
+            margin-bottom: 10px;
+        }
+
+        .item-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .recycle-tag {
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .tag-recycle {
+            background-color: rgba(76, 175, 80, 0.15);
+            color: var(--success);
+        }
+
+        .tag-conditional {
+            background-color: rgba(255, 193, 7, 0.15);
+            color: #FF8F00;
+        }
+
+        .tag-no-recycle {
+            background-color: rgba(244, 67, 54, 0.15);
+            color: var(--danger);
+        }
+
+        .tag-reuse {
+            background-color: rgba(33, 150, 243, 0.15);
+            color: #1976D2;
+        }
+
+        .item-details {
+            margin-bottom: 8px;
+        }
+
+        .detail-row {
+            display: flex;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+        }
+
+        .detail-label {
+            width: 88px;
+            flex-shrink: 0;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .detail-content {
+            flex: 1;
+            word-break: break-word;
+        }
+
+        .item-remark {
+            margin-top: 6px;
+            border-radius: 8px;
+            background-color: var(--gray-light);
+            border-left: 3px solid var(--primary);
+            padding: 8px 10px;
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* 空狀態 */
+        .empty-state {
+            margin-top: 16px;
+            padding: 40px 20px;
+            border-radius: 12px;
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            color: var(--gray);
+            margin-bottom: 14px;
+        }
+
+        .empty-state h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .empty-state p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+
+        /* 回到頂部 */
+        .back-to-top {
+            position: fixed;
+            right: 20px;
+            bottom: 24px;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all 0.25s;
+            z-index: 999;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* footer */
+        footer {
+            margin-top: 48px;
+            background-color: var(--primary-dark);
+            color: var(--white);
+            padding: 32px 16px 18px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.05rem;
+            margin-bottom: 12px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .footer-column p {
+            font-size: 0.9rem;
+            opacity: 0.85;
+        }
+
+        .footer-links {
+            list-style: none;
+            font-size: 0.9rem;
+        }
+
+        .footer-links li + li {
+            margin-top: 6px;
+        }
+
+        .footer-links a {
+            color: var(--white);
+            text-decoration: none;
+            opacity: 0.85;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        .copyright {
+            margin-top: 18px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            text-align: center;
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        /* RWD */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            .search-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .items-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .search-section {
+                padding: 18px 12px;
+            }
+
+            .detail-row {
+                flex-direction: column;
+            }
+
+            .detail-label {
+                width: auto;
+                margin-bottom: 2px;
+            }
+
+            footer {
+                padding-inline: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 頁首 -->
+    <header>
+        <h1><i class="fas fa-recycle"></i> 塑膠回收查詢</h1>
+        <p>利用關鍵字搜尋、材質與可回收性篩選，快速找到常見生活物品的回收方式，一起為環保盡一份力。</p>
+    </header>
+
+    <main class="container">
+        <!-- 搜尋區 -->
+        <section class="search-section" aria-label="回收物品搜尋區">
+            <h2>尋找回收建議</h2>
+            <div class="search-container">
+                <input type="text" id="search-input"
+                       placeholder="輸入物品名稱或關鍵字（例如：寶特瓶、牙刷）"
+                       aria-label="搜尋物品" />
+                <button class="btn btn-primary" id="search-btn" type="button">
+                    <i class="fas fa-search"></i> 搜尋
+                </button>
+                <button class="btn btn-secondary" id="clear-btn" type="button">
+                    <i class="fas fa-eraser"></i> 清除
+                </button>
+            </div>
+
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="material-filter">材質：</label>
+                    <select id="material-filter" class="filter-select">
+                    
+                        <option value="all">全部材質</option>
+                        <option value="塑膠">塑膠</option>
+                        <option value="金屬">金屬</option>
+                        <option value="玻璃">玻璃</option>
+                        <option value="紙">紙</option>
+                        <option value="木">木材</option>
+                        <option value="布">布料</option>
+                        <option value="陶瓷">陶瓷</option>
+                        <option value="橡膠">橡膠</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="recycle-filter">可回收性：</label>
+                    <select id="recycle-filter" class="filter-select">
+                      
+                        <option value="all">全部</option>
+                        <option value="可回收">可回收</option>
+                        <option value="可重複使用">可重複使用</option>
+                        <option value="視情況可回收">視情況可回收</option>
+                        <option value="不建議回收">不建議回收</option>
+                    </select>
+                </div>
+                    <!-- ✅ 新增：說明（處理方式） -->
+    <div class="filter-group">
+        <label for="desc-filter">說明：</label>
+        <select id="desc-filter" class="filter-select">
+            <option value="all">全部說明</option>
+            <!-- 優先重複使用，例如：不鏽鋼水瓶、餐具、杯套等 -->
+            <option value="reuse">優先重複使用</option>
+            <!-- 直接丟一般垃圾，例如：一次性塑膠餐具、牙膏軟管、滑鼠墊等 -->
+            <option value="general-trash">建議丟一般垃圾</option>
+            <!-- 需要清洗後再回收，例如：沐浴乳瓶、寶特瓶、玻璃瓶、餐盒等 -->
+            <option value="clean-recycle">需清洗後回收</option>
+            <!-- 要送到電子廢棄物或專業回收，例如：LED燈泡、充電線、行動電源、安全帽等 -->
+            <option value="e-waste">電子／專業回收</option>
+            <!-- 視材質或地區條件而定，例如：視回收設施而定、都市／偏鄉差異大等 -->
+            <option value="conditional">視情況或地區而定</option>
+            <!-- 不建議家庭自行處理回收，例如：不建議家庭回收、複合材質回收困難等 -->
+            <option value="no-home-recycle">不建議家庭自行回收</option>
+        </select>
+    </div>
+            </div>
+        </section>
+
+        <!-- 結果區 -->
+        <section class="results-section" aria-label="搜尋結果">
+            <h2 class="section-title"><i class="fas fa-box-open"></i> 常見回收物品</h2>
+            <div id="items-container" class="items-grid">
+                <!-- JS 會動態產生卡片 -->
+            </div>
+        </section>
+    </main>
+
+    <!-- 回到頂部按鈕 -->
+    <button class="back-to-top" id="back-to-top" aria-label="回到頂端">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- 頁尾 -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>關於本網站</h3>
+                <p>本網站整理生活中常見物品的回收建議，協助使用者更正確地分類垃圾與資源，降低環境負擔。</p>
+            </div>
+            <div class="footer-column">
+                <h3>延伸閱讀</h3>
+                <ul class="footer-links">
+                    <li><a href="#">電子廢棄物回收據點</a></li>
+                    <li><a href="#">政府資源回收分類指南</a></li>
+                    <li><a href="#">日常減塑小撇步</a></li>
+                    <li><a href="#">常見回收迷思 Q&A</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>聯絡我們</h3>
+                <p><i class="fas fa-envelope"></i> contact@recycle.com</p>
+                <p style="font-size:0.85rem; opacity:0.8;">有建議或想補充的品項，歡迎來信交流。</p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 塑膠回收查詢網站．保留所有權利
+        </div>
+    </footer>
+    
+<script type="module">
+import recycleItems from './recycle_items.js';
+
+// 你的渲染程式可以直接用 recycleItems 這個陣列
+console.log(recycleItems);
+</script>
+
+    <script>
+        // ✅ 這裡放回收物品資料
+        // 目前只示範幾筆，你可以把自己完整的 fullRecycleItems 陣列貼進來
+        const items = [
+    {
+        "name": "LED燈泡",
+        "material": "塑膠 / ⾦屬 / 電⼦元件",
+        "recycleTag": "可送電⼦廢棄物回收",
+        "recycleDesc": "可送電⼦廢棄物回收",
+        "suggestion": "都市/偏鄉皆送⾄電⼦廢棄物回收站或超商回收箱",
+        "remark": "含電⼦元件,不可隨⼀般垃圾丟棄"
+    },
+    {
+        "name": "NFC卡（整張）",
+        "material": "PVC / PE T / PE TG + ⾦屬線圈 + 電⼦晶片",
+        "recycleTag": "不建議家庭回收",
+        "recycleDesc": "不建議家庭回收",
+        "suggestion": "都市/偏鄉皆丟⼀般垃圾,或送⾄電⼦廢棄物回收站",
+        "remark": "含電⼦晶片與⾦屬線圈,不可隨⼀般塑膠回收丟棄"
+    },
+    {
+        "name": "⼀次性礦泉⽔瓶",
+        "material": "PET（聚對苯⼆甲酸⼄⼆酯,1號）",
+        "recycleTag": "可回收",
+        "recycleDesc": "可回收",
+        "suggestion": "都市：清空瓶⾝後丟資源回收桶；偏鄉：若無回收,丟⼀般垃圾",
+        "remark": "需擠乾淨瓶內液體,避免污染回收"
+    },
+    {
+        "name": "不鏽鋼⽔瓶",
+        "material": "不鏽鋼",
+        "recycleTag": "可重複使⽤",
+        "recycleDesc": "可重複使⽤",
+        "suggestion": "清洗後⻑期使⽤",
+        "remark": "都市/偏鄉皆適⽤"
+    },
+    {
+        "name": "便當盒（不鏽鋼）",
+        "material": "不鏽鋼",
+        "recycleTag": "可重複使⽤",
+        "recycleDesc": "可重複使⽤",
+        "suggestion": "清洗後可⻑期使⽤,不建議丟棄",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "便當盒（塑膠）",
+        "material": "塑膠（PP / PS / PE）",
+        "recycleTag": "視回收設施⽽定",
+        "recycleDesc": "視回收設施⽽定",
+        "suggestion": "乾淨塑膠便當盒可回收,髒污丟⼀般垃圾；避免使⽤⼀次性便當盒,可選⽤耐⽤材質",
+        "remark": "都市 / 偏鄉差異⼤"
+    },
+    {
+        "name": "便當盒（玻璃）",
+        "material": "玻璃",
+        "recycleTag": "可重複使⽤",
+        "recycleDesc": "可重複使⽤",
+        "suggestion": "清洗後可⻑期使⽤,破損後丟玻璃回收桶",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "保護膜（塑膠）",
+        "material": "PET / PC / TPU",
+        "recycleTag": "不建議家庭回收",
+        "recycleDesc": "不建議家庭回收",
+        "suggestion": "塑膠保護膜不可回收,壽命結束後丟⼀般垃圾",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "保護膜（鋼化玻璃）",
+        "material": "鋼化玻璃",
+        "recycleTag": "可回收（視回收設施）",
+        "recycleDesc": "可回收（視回收設施）",
+        "suggestion": "鋼化玻璃膜壽命結束可投入玻璃回收桶,注意碎片安全",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "保鮮膜",
+        "material": "塑膠（PE / PV C / PVDC）",
+        "recycleTag": "不建議家庭回收",
+        "recycleDesc": "不建議家庭回收",
+        "suggestion": "使⽤過的保鮮膜不可回收,應丟⼀般垃圾；建議減少使⽤或選擇可重複使⽤的保鮮膜替代品",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "充電線（整條）",
+        "material": "銅線 + 塑膠絕緣層（PV C / TPE / PE） + 連接頭⾦屬與電⼦元件",
+        "recycleTag": "不建議家庭回收",
+        "recycleDesc": "不建議家庭回收",
+        "suggestion": "都市/偏鄉皆送⾄電⼦廢棄物回收站,或回收活動收集點",
+        "remark": "整條為複合材質,不可隨⼀般垃圾或塑膠回收丟棄"
+    },
+    {
+        "name": "冷飲蓋",
+        "material": "PP / 5號",
+        "recycleTag": "不建議",
+        "recycleDesc": "不建議",
+        "suggestion": "丟棄",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "⼑⼦（不鏽鋼）",
+        "material": "不鏽鋼",
+        "recycleTag": "可重複使⽤",
+        "recycleDesc": "可重複使⽤",
+        "suggestion": "清洗後⻑期使⽤",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "⼑⼦（塑膠）",
+        "material": "PP（聚丙烯,5號）/ PS（聚苯⼄烯,6號）",
+        "recycleTag": "不建議",
+        "recycleDesc": "不建議",
+        "suggestion": "都市/偏鄉皆丟⼀般垃圾",
+        "remark": "⼀次性塑膠⼑⼦回收困難"
+    },
+    {
+        "name": "⼑⼦（⽵製）",
+        "material": "天然⽵材",
+        "recycleTag": "可⾃然分解",
+        "recycleDesc": "可⾃然分解",
+        "suggestion": "可重複使⽤,壽命結束後丟⼀般垃圾或廚餘桶",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "削鉛筆器",
+        "material": "塑膠 / ⾦屬",
+        "recycleTag": "⾦屬部分可回收 / 塑膠部分不可回收",
+        "recycleDesc": "⾦屬部分可回收 / 塑膠部分不可回收",
+        "suggestion": "可重複使⽤,壽命結束後⾦屬部分投入⾦屬回收,塑膠丟⼀般垃圾",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "剪⼑",
+        "material": "⾦屬⼑片 / 塑膠⼿柄",
+        "recycleTag": "⾦屬可回收 / 塑膠不可回收",
+        "recycleDesc": "⾦屬可回收 / 塑膠不可回收",
+        "suggestion": "⼑片可回收,⼿柄不可回收,整體壽命結束後可拆分丟棄或丟⼀般垃圾",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "叉⼦（不鏽鋼）",
+        "material": "不鏽鋼",
+        "recycleTag": "可重複使⽤",
+        "recycleDesc": "可重複使⽤",
+        "suggestion": "清洗後⻑期使⽤",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "叉⼦（塑膠）",
+        "material": "PP（聚丙烯,5號）/ PS（聚苯⼄烯,6號）",
+        "recycleTag": "不建議",
+        "recycleDesc": "不建議",
+        "suggestion": "都市/偏鄉皆丟⼀般垃圾",
+        "remark": "⼀次性塑膠叉⼦回收困難"
+    },
+    {
+        "name": "叉⼦（⽵製）",
+        "material": "天然⽵材",
+        "recycleTag": "可⾃然分解",
+        "recycleDesc": "可⾃然分解",
+        "suggestion": "可重複使⽤,壽命結束後丟⼀般垃圾或廚餘桶",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "吸管套",
+        "material": "塑膠 / 紙（依種類）",
+        "recycleTag": "不建議（塑膠） / ♻  視情況可回收（紙）",
+        "recycleDesc": "不建議（塑膠） / ♻  視情況可回收（紙）",
+        "suggestion": "塑膠吸管套丟⼀般垃圾；紙吸管套乾淨可回收,髒污丟⼀般垃圾",
+        "remark": "都市 / 偏鄉皆適⽤,依材質回收"
+    },
+    {
+        "name": "吸管（不鏽鋼）",
+        "material": "⾦屬製品",
+        "recycleTag": "可重複使⽤",
+        "recycleDesc": "可重複使⽤",
+        "suggestion": "清洗後⻑期使⽤",
+        "remark": "都市 / 偏鄉差"
+    },
+    {
+        "name": "吸管（塑膠）",
+        "material": "PP / LDPE",
+        "recycleTag": "不建議",
+        "recycleDesc": "不建議",
+        "suggestion": "⼀般垃圾",
+        "remark": "都市 / 偏鄉差"
+    },
+    {
+        "name": "吸管（玻璃）",
+        "material": "玻璃類",
+        "recycleTag": "可重複使⽤",
+        "recycleDesc": "可重複使⽤",
+        "suggestion": "清洗後⻑期使⽤",
+        "remark": "都市 / 偏鄉差"
+    },
+    {
+        "name": "吸管（⽵製）",
+        "material": "天然材質",
+        "recycleTag": "可⾃然分解",
+        "recycleDesc": "可⾃然分解",
+        "suggestion": "可重複使⽤,壽命結束後丟⼀般垃圾或廚餘",
+        "remark": "都市 / 偏鄉差"
+    },
+    {
+        "name": "吸管（紙）",
+        "material": "紙類",
+        "recycleTag": "視情況可回收",
+        "recycleDesc": "視情況可回收",
+        "suggestion": "乾淨可回收,髒污丟⼀般垃圾",
+        "remark": "都市 / 偏鄉差"
+    },
+    {
+        "name": "塑膠瓶噴頭",
+        "material": "PP / 5號",
+        "recycleTag": "不建議",
+        "recycleDesc": "不建議",
+        "suggestion": "丟棄或拆解回收",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "奶嘴（矽膠 / 橡膠）",
+        "material": "矽膠或天然橡膠",
+        "recycleTag": "不建議家庭回收",
+        "recycleDesc": "不建議家庭回收",
+        "suggestion": "奶嘴不可回收,使⽤後丟⼀般垃圾",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "奶瓶刷",
+        "material": "PP / 5號+尼龍刷⽑",
+        "recycleTag": "不建議",
+        "recycleDesc": "不建議",
+        "suggestion": "丟棄或拆解回收",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "奶瓶刷",
+        "material": "塑膠 + 尼龍刷⽑ / 或不鏽鋼⼿柄",
+        "recycleTag": "不建議家庭回收",
+        "recycleDesc": "不建議家庭回收",
+        "suggestion": "奶瓶刷不可回收,建議延⻑使⽤壽命,壽命結束後丟⼀般垃圾",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "奶瓶蓋（塑膠）",
+        "material": "塑膠（PP / PE）",
+        "recycleTag": "不建議家庭回收",
+        "recycleDesc": "不建議家庭回收",
+        "suggestion": "奶瓶蓋不可回收,使⽤後丟⼀般垃圾",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "奶瓶（塑膠）",
+        "material": "塑膠（PP / PES / T ritan） + 矽膠奶嘴",
+        "recycleTag": "不建議家庭回收",
+        "recycleDesc": "不建議家庭回收",
+        "suggestion": "塑膠奶瓶可清洗後重複使⽤,壽命結束後丟⼀般垃圾；矽膠奶嘴亦丟⼀般垃圾",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "安全帽",
+        "material": "ABS / PC（外殼）+ EPS泡棉 / 布料（內襯）",
+        "recycleTag": "不建議家庭回收",
+        "recycleDesc": "不建議家庭回收",
+        "suggestion": "損壞或不再使⽤的安全帽應交由專業回收或回收廠處理,不可丟⼀般垃圾或資源回收桶",
+        "remark": "都市 / 偏鄉皆需透過專業回收處理"
+    },
+    {
+        "name": "寶特瓶",
+        "material": "PET",
+        "recycleTag": "推薦",
+        "recycleDesc": "推薦",
+        "suggestion": "清洗後回收",
+        "remark": "都市 / 偏鄉皆可回收"
+    },
+    {
+        "name": "封⼝夾（塑膠）",
+        "material": "塑膠（PE / PP）",
+        "recycleTag": "不建議家庭回收",
+        "recycleDesc": "不建議家庭回收",
+        "suggestion": "塑膠封⼝夾不可回收,壽命結束後丟⼀般垃圾",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "封⼝夾（⾦屬）",
+        "material": "鐵 / 鋁",
+        "recycleTag": "可回收（乾淨）",
+        "recycleDesc": "可回收（乾淨）",
+        "suggestion": "⾦屬封⼝夾乾淨可回收,髒污丟⼀般垃圾",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "尺 / 三⾓板 / 圓規",
+        "material": "塑膠（PP / PS / ABS） / ⾦屬（圓規針）",
+        "recycleTag": "不建議家庭回收",
+        "recycleDesc": "不建議家庭回收",
+        "suggestion": "塑膠部分不可回收,壽命結束後丟⼀般垃圾；⾦屬部分視回收設施可回收",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "布條（尼龍）",
+        "material": "尼龍",
+        "recycleTag": "不建議家庭回收",
+        "recycleDesc": "不建議家庭回收",
+        "suggestion": "布條不可回收,建議重複使⽤或做其他⽤途,壽命結束後丟⼀般垃圾",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "布條（棉）",
+        "material": "棉",
+        "recycleTag": "不建議家庭回收",
+        "recycleDesc": "不建議家庭回收",
+        "suggestion": "布條不可回收,建議重複使⽤或做其他⽤途,壽命結束後丟⼀般垃圾",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "布條（聚酯纖維）",
+        "material": "聚酯纖維（PE T / 涤纶）",
+        "recycleTag": "不建議家庭回收",
+        "recycleDesc": "不建議家庭回收",
+        "suggestion": "布條不可回收,建議重複使⽤或做其他⽤途,壽命結束後丟⼀般垃圾",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "⼿套（⼀次性塑膠⼿套）",
+        "material": "塑膠（PE / LDPE / PV C）",
+        "recycleTag": "不建議家庭回收",
+        "recycleDesc": "不建議家庭回收",
+        "suggestion": "不可回收,使⽤後直接丟⼀般垃圾",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "⼿套（布料 / ⽪⾰⼿套）",
+        "material": "布料 / ⽪⾰ / 帆布",
+        "recycleTag": "視布料回收設施⽽定",
+        "recycleDesc": "視布料回收設施⽽定",
+        "suggestion": "可重複使⽤,壽命結束後依布料回收設施或丟⼀般垃圾",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "⼿套（橡膠 / 乳膠⼿套）",
+        "material": "橡膠 / 乳膠",
+        "recycleTag": "不建議回收",
+        "recycleDesc": "不建議回收",
+        "suggestion": "不可回收,壽命結束後丟⼀般垃圾",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "⼿機殼（塑膠硬殼）",
+        "material": "塑膠（ABS / PC / TPU硬殼）",
+        "recycleTag": "不建議家庭回收",
+        "recycleDesc": "不建議家庭回收",
+        "suggestion": "塑膠硬殼不可回收,壽命結束後丟⼀般垃圾",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "⼿機殼（矽膠 / TPU軟殼）",
+        "material": "矽膠 / TPU柔性材質",
+        "recycleTag": "視回收設施⽽定",
+        "recycleDesc": "視回收設施⽽定",
+        "suggestion": "可重複使⽤,壽命結束後丟⼀般垃圾或視回收設施回收",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "⼿機殼（⾦屬 / ⽊ / 玻璃）",
+        "material": "⾦屬 / ⽊材 / 玻璃",
+        "recycleTag": "可回收 / 可重複使⽤（視材質）",
+        "recycleDesc": "可回收 / 可重複使⽤（視材質）",
+        "suggestion": "⾦屬、⽊材或玻璃⼿機殼壽命結束後可回收或持續使⽤,注意破損安全",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "托盤（塑膠）",
+        "material": "PP / PS / PE T / PS泡棉",
+        "recycleTag": "視材質⽽定",
+        "recycleDesc": "視材質⽽定",
+        "suggestion": "都市可回收,偏鄉若無回收設施則丟⼀般垃圾",
+        "remark": "塑膠托盤需清理乾淨以利回收"
+    },
+    {
+        "name": "托盤（⽊材）",
+        "material": "天然⽊材",
+        "recycleTag": "可回收 / ⼆⼿回收",
+        "recycleDesc": "可回收 / ⼆⼿回收",
+        "suggestion": "送⾄資源回收或⼆⼿回收中⼼,若破損丟⼀般垃圾",
+        "remark": "都市/偏鄉皆適⽤"
+    },
+    {
+        "name": "托盤（⾦屬）",
+        "material": "鋼 / 鋁等⾦屬",
+        "recycleTag": "可回收",
+        "recycleDesc": "可回收",
+        "suggestion": "送⾄資源回收或⼆⼿回收中⼼",
+        "remark": "都市/偏鄉皆適⽤"
+    },
+    {
+        "name": "折疊⽔瓶（軟膠）",
+        "material": "PE（聚⼄烯,4號）、TPU（熱塑性聚氨酯,7號）",
+        "recycleTag": "不建議",
+        "recycleDesc": "不建議",
+        "suggestion": "都市/偏鄉皆丟⼀般垃圾",
+        "remark": "軟膠瓶材質複合,回收困難"
+    },
+    {
+        "name": "收納容器（塑膠盒）",
+        "material": "塑膠（PP / PS / ABS）",
+        "recycleTag": "不建議家庭回收",
+        "recycleDesc": "不建議家庭回收",
+        "suggestion": "塑膠收納容器不可回收,壽命結束後丟⼀般垃圾",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "收納容器（布袋 / 布盒）",
+        "material": "布料 / 帆布 / ⽜津布",
+        "recycleTag": "視布料回收設施⽽定",
+        "recycleDesc": "視布料回收設施⽽定",
+        "suggestion": "可重複使⽤,壽命結束後視布料回收設施丟棄,⼀般丟垃圾",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "收納容器（⽊質 / ⾦屬 / 玻璃）",
+        "material": "⽊材 / ⾦屬 / 玻璃",
+        "recycleTag": "可回收 / 可重複使⽤（視材質）",
+        "recycleDesc": "可回收 / 可重複使⽤（視材質）",
+        "suggestion": "壽命結束後可回收或⻑期使⽤,破損玻璃注意安全,⾦屬與⽊材依回收設施處理",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "文具袋",
+        "material": "PE / 4號",
+        "recycleTag": "不建議",
+        "recycleDesc": "不建議",
+        "suggestion": "丟棄或重複使⽤",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "書套",
+        "material": "PE / 4號",
+        "recycleTag": "不建議",
+        "recycleDesc": "不建議",
+        "suggestion": "少⽤或丟棄",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "杯套（矽膠 / 布）",
+        "material": "矽膠 / 布料",
+        "recycleTag": "可重複使⽤",
+        "recycleDesc": "可重複使⽤",
+        "suggestion": "可清洗後⻑期使⽤,壽命結束後丟⼀般垃圾或依材質分類回收",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "杯套（紙）",
+        "material": "紙材（含PE塗層者視同塑膠不可回收）",
+        "recycleTag": "乾淨紙材可回收 / 含塗層不可回收",
+        "recycleDesc": "乾淨紙材可回收 / 含塗層不可回收",
+        "suggestion": "紙杯套如乾淨可投入紙類回收,髒污或含塗層丟⼀般垃圾",
+        "remark": "都市 / 偏鄉差異⼤"
+    },
+    {
+        "name": "杯⼦（塑膠）",
+        "material": "塑膠（PP / PS / PE T / LDPE）",
+        "recycleTag": "視回收設施⽽定",
+        "recycleDesc": "視回收設施⽽定",
+        "suggestion": "乾淨塑膠杯可回收,髒污或混合材質丟⼀般垃圾；避免使⽤⼀次性杯⼦,可選⽤耐⽤材質",
+        "remark": "都市 / 偏鄉差異⼤"
+    },
+    {
+        "name": "杯⼦（玻璃）",
+        "material": "玻璃",
+        "recycleTag": "可回收 / 可重複使⽤",
+        "recycleDesc": "可回收 / 可重複使⽤",
+        "suggestion": "清洗後可⻑期使⽤,破損後丟玻璃回收桶",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "杯⼦（紙）",
+        "material": "紙材（含PE塗層者視同塑膠不可回收）",
+        "recycleTag": "乾淨紙材可回收 / 含塑膠層不可回收",
+        "recycleDesc": "乾淨紙材可回收 / 含塑膠層不可回收",
+        "suggestion": "紙杯如乾淨可投入紙類回收,髒污或含塗層丟⼀般垃圾",
+        "remark": "都市 / 偏鄉差異⼤"
+    },
+    {
+        "name": "杯⼦（⾦屬）",
+        "material": "不鏽鋼 / 鋁",
+        "recycleTag": "可回收 / 可重複使⽤",
+        "recycleDesc": "可回收 / 可重複使⽤",
+        "suggestion": "清洗後可⻑期使⽤,壽命結束後投入⾦屬回收桶",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "杯蓋（塑膠）",
+        "material": "塑膠（PP / PS / PE T / LDPE）",
+        "recycleTag": "不建議家庭回收",
+        "recycleDesc": "不建議家庭回收",
+        "suggestion": "塑膠杯蓋不可回收,使⽤後丟⼀般垃圾",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "杯蓋（矽膠 / 不鏽鋼）",
+        "material": "矽膠 / 不鏽鋼",
+        "recycleTag": "可重複使⽤（不鏽鋼） / ♻  矽膠視回收設施⽽定",
+        "recycleDesc": "可重複使⽤（不鏽鋼） / ♻  矽膠視回收設施⽽定",
+        "suggestion": "矽膠杯蓋可重複使⽤,壽命結束丟⼀般垃圾；不鏽鋼杯蓋可回收或⻑期使⽤",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "杯蓋（紙）",
+        "material": "紙材（含PE塗層者視同塑膠不可回收）",
+        "recycleTag": "乾淨紙材可回收 / 含塑膠層不可回收",
+        "recycleDesc": "乾淨紙材可回收 / 含塑膠層不可回收",
+        "suggestion": "紙杯蓋如乾淨可投入紙類回收,髒污或含塗層丟⼀般垃圾",
+        "remark": "都市 / 偏鄉差異⼤"
+    },
+    {
+        "name": "梳⼦",
+        "material": "PP / 5號",
+        "recycleTag": "不建議",
+        "recycleDesc": "不建議",
+        "suggestion": "丟棄",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "標籤（塑膠膜 / PE / PVC）",
+        "material": "塑膠 / 膠⽔",
+        "recycleTag": "不建議家庭回收",
+        "recycleDesc": "不建議家庭回收",
+        "suggestion": "不可回收,壽命結束後丟⼀般垃圾",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "標籤（布 / 帆布）",
+        "material": "布料 / 膠⽔",
+        "recycleTag": "視布料回收設施⽽定",
+        "recycleDesc": "視布料回收設施⽽定",
+        "suggestion": "可重複使⽤,壽命結束後依布料回收設施或丟⼀般垃圾",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "標籤（紙製）",
+        "material": "紙類 / 膠⽔",
+        "recycleTag": "視乾淨程度可回收",
+        "recycleDesc": "視乾淨程度可回收",
+        "suggestion": "乾淨紙製標籤可回收,髒污或含塑膠膜的標籤丟⼀般垃圾",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "橡⽪擦",
+        "material": "橡膠 / 合成材料",
+        "recycleTag": "不建議回收",
+        "recycleDesc": "不建議回收",
+        "suggestion": "不可回收,壽命結束後丟⼀般垃圾",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "沐浴乳瓶（整⽀）",
+        "material": "PE（聚⼄烯,4號）/ PE T（聚對苯⼆甲酸⼄⼆酯,1號）/ PP（聚丙烯,5號）/ PE+鋁複合材質",
+        "recycleTag": "可回收（視地⽅規定）,軟管複合材質不建議",
+        "recycleDesc": "可回收（視地⽅規定）,軟管複合材質不建議",
+        "suggestion": "都市：清空瓶⾝後丟資源回收桶；偏鄉：若無回收設施,丟⼀般垃圾",
+        "remark": "整⽀瓶⼦為複合材質,建議擠乾淨瓶內液體以利回收"
+    },
+    {
+        "name": "湯包",
+        "material": "PE / 4號",
+        "recycleTag": "不建議",
+        "recycleDesc": "不建議",
+        "suggestion": "丟棄",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "湯匙（塑膠類）",
+        "material": "PP（聚丙烯）",
+        "recycleTag": "不建議",
+        "recycleDesc": "不建議",
+        "suggestion": "⼀次性使⽤後丟⼀般垃圾",
+        "remark": "耐熱性中等,不適合⾼溫烹煮"
+    },
+    {
+        "name": "湯匙（塑膠類）",
+        "material": "PS（聚苯⼄烯）",
+        "recycleTag": "不建議",
+        "recycleDesc": "不建議",
+        "suggestion": "⼀次性使⽤後丟⼀般垃圾",
+        "remark": "硬度⾼,透明,易破損"
+    },
+    {
+        "name": "湯匙（天然材質）",
+        "material": "⽵",
+        "recycleTag": "可⾃然分解",
+        "recycleDesc": "可⾃然分解",
+        "suggestion": "可重複使⽤,壽命結束後丟⼀般垃圾或廚餘",
+        "remark": "天然材質,環保可降解"
+    },
+    {
+        "name": "湯匙（天然材質）",
+        "material": "⽊",
+        "recycleTag": "可⾃然分解",
+        "recycleDesc": "可⾃然分解",
+        "suggestion": "可重複使⽤,壽命結束後丟⼀般垃圾或廚餘",
+        "remark": "天然材質,環保可降解"
+    },
+    {
+        "name": "湯匙（⾦屬類）",
+        "material": "不鏽鋼",
+        "recycleTag": "可回收",
+        "recycleDesc": "可回收",
+        "suggestion": "清洗後投入⾦屬回收,⻑期重複使⽤",
+        "remark": "耐⾼溫、耐⽤,可使⽤多年"
+    },
+    {
+        "name": "湯匙（⾦屬類）",
+        "material": "銀或合⾦",
+        "recycleTag": "可回收",
+        "recycleDesc": "可回收",
+        "suggestion": "清洗後可回收或再利⽤",
+        "remark": "常⽤於⾼級餐具或禮品"
+    },
+    {
+        "name": "湯匙（陶瓷/玻璃類）",
+        "material": "陶瓷 / 玻璃",
+        "recycleTag": "不建議（易破碎）",
+        "recycleDesc": "不建議（易破碎）",
+        "suggestion": "損壞後⼩⼼包裝丟⼀般垃圾",
+        "remark": "耐⾼溫,可重複使⽤,但易破碎"
+    },
+    {
+        "name": "滑鼠墊（整個）",
+        "material": "橡膠 / EV A / 布料 / 塑膠複合材質",
+        "recycleTag": "不建議",
+        "recycleDesc": "不建議",
+        "suggestion": "都市/偏鄉皆丟⼀般垃圾",
+        "remark": "⼤部分滑鼠墊為複合材質,回收困難"
+    },
+    {
+        "name": "濾網（不鏽鋼）",
+        "material": "不鏽鋼",
+        "recycleTag": "可回收（⾦屬）",
+        "recycleDesc": "可回收（⾦屬）",
+        "suggestion": "清洗後可回收或⻑期使⽤,壽命結束後送⾦屬回收點",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "濾網（尼龍 / 塑膠）",
+        "material": "尼龍 / 塑膠（PP / PE）",
+        "recycleTag": "不建議",
+        "recycleDesc": "不建議",
+        "suggestion": "塑膠濾網不可回收,使⽤後壽命結束丟⼀般垃圾",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "牙刷（整⽀）",
+        "material": "PP（聚丙烯,5號）+ 尼龍 / PE T（1號或7號）",
+        "recycleTag": "不建議",
+        "recycleDesc": "不建議",
+        "suggestion": "都市/偏鄉皆丟⼀般垃圾",
+        "remark": "整⽀牙刷為複合材質,回收困難,可選環保材質牙刷"
+    },
+    {
+        "name": "牙膏（軟管,PE）",
+        "material": "PE（聚⼄烯,4號）",
+        "recycleTag": "不建議",
+        "recycleDesc": "不建議",
+        "suggestion": "都市：擠乾淨後丟⼀般垃圾；偏鄉：直接丟⼀般垃圾",
+        "remark": "塑膠軟管回收困難"
+    },
+    {
+        "name": "牙膏（軟管,鋁）",
+        "material": "鋁（Aluminium）",
+        "recycleTag": "不建議",
+        "recycleDesc": "不建議",
+        "suggestion": "都市/偏鄉皆丟⼀般垃圾",
+        "remark": "鋁軟管回收困難"
+    },
+    {
+        "name": "玩具（塑膠）",
+        "material": "塑膠（PE / PP / PS / ABS 等）",
+        "recycleTag": "不建議家庭回收",
+        "recycleDesc": "不建議家庭回收",
+        "suggestion": "塑膠玩具不可回收,建議重複使⽤或捐贈,壽命結束後丟⼀般垃圾",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "玩具（布製）",
+        "material": "棉 / 尼龍 / 聚酯纖維",
+        "recycleTag": "不建議家庭回收",
+        "recycleDesc": "不建議家庭回收",
+        "suggestion": "布製玩具不可回收,建議重複使⽤或捐贈,壽命結束後丟⼀般垃圾",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "玩具（⽊製）",
+        "material": "⽊材 / 天然材質",
+        "recycleTag": "視情況可⾃然分解",
+        "recycleDesc": "視情況可⾃然分解",
+        "suggestion": "⽊製玩具可重複使⽤,壽命結束後可丟⼀般垃圾或廚餘（⾃然分解）",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "玩具（⾦屬）",
+        "material": "鐵 / 鋁",
+        "recycleTag": "可回收（乾淨）",
+        "recycleDesc": "可回收（乾淨）",
+        "suggestion": "乾淨⾦屬玩具可回收,髒污丟⼀般垃圾",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "玻璃⽔瓶",
+        "material": "玻璃",
+        "recycleTag": "可回收或重複使⽤",
+        "recycleDesc": "可回收或重複使⽤",
+        "suggestion": "清洗後⻑期使⽤,破損時丟玻璃回收桶",
+        "remark": "可搭配矽膠保護套防⽌破裂"
+    },
+    {
+        "name": "瓶⼦（塑膠）",
+        "material": "塑膠（PE T / HDPE / PP / LDPE）",
+        "recycleTag": "可回收（視回收設施⽽定）",
+        "recycleDesc": "可回收（視回收設施⽽定）",
+        "suggestion": "清洗乾淨後投入資源回收桶；髒污或混合材質瓶⼦丟⼀般垃圾",
+        "remark": "都市 / 偏鄉差異⼤"
+    },
+    {
+        "name": "瓶⼦（玻璃）",
+        "material": "玻璃",
+        "recycleTag": "可回收 / 可重複使⽤",
+        "recycleDesc": "可回收 / 可重複使⽤",
+        "suggestion": "清洗後可⻑期使⽤,破損後丟玻璃回收桶",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "瓶⼦（⾦屬）",
+        "material": "不鏽鋼 / 鋁",
+        "recycleTag": "可回收 / 可重複使⽤",
+        "recycleDesc": "可回收 / 可重複使⽤",
+        "suggestion": "清洗後可⻑期使⽤,壽命結束後投入⾦屬回收桶",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "瓶蓋（塑膠）",
+        "material": "塑膠（PP / PE / PS）",
+        "recycleTag": "不建議家庭回收",
+        "recycleDesc": "不建議家庭回收",
+        "suggestion": "塑膠瓶蓋不可回收,壽命結束後丟⼀般垃圾",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "瓶蓋（⾦屬）",
+        "material": "鋁或鐵⾦屬",
+        "recycleTag": "可回收（乾淨）",
+        "recycleDesc": "可回收（乾淨）",
+        "suggestion": "⾦屬瓶蓋乾淨可回收,髒污丟⼀般垃圾",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "⽩熾燈泡",
+        "material": "玻璃 + ⾦屬絲 + 塑膠底座",
+        "recycleTag": "不建議家庭回收",
+        "recycleDesc": "不建議家庭回收",
+        "suggestion": "都市/偏鄉皆丟⼀般垃圾,若有特殊回收點可送⾄資源回收中⼼",
+        "remark": "易破碎,⼩⼼包裝後丟棄"
+    },
+    {
+        "name": "盒⼦（塑膠）",
+        "material": "塑膠（PE / PP / PS）",
+        "recycleTag": "視回收設施⽽定",
+        "recycleDesc": "視回收設施⽽定",
+        "suggestion": "乾淨塑膠盒可回收,髒污丟⼀般垃圾",
+        "remark": "都市 / 偏鄉差異⼤"
+    },
+    {
+        "name": "盒⼦（紙）",
+        "material": "紙類",
+        "recycleTag": "可回收（乾淨）",
+        "recycleDesc": "可回收（乾淨）",
+        "suggestion": "乾淨紙盒可回收,髒污或塗膜紙盒丟⼀般垃圾",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "盒⼦（鋁箔）",
+        "material": "鋁箔",
+        "recycleTag": "不建議家庭回收",
+        "recycleDesc": "不建議家庭回收",
+        "suggestion": "髒污鋁箔盒丟⼀般垃圾,乾淨可送鋁箔回收點",
+        "remark": "都市 / 偏鄉差異⼤"
+    },
+    {
+        "name": "盤⼦（塑膠）",
+        "material": "PP（5號）/ PS（6號）/ PE T（1號）",
+        "recycleTag": "視清潔與材質⽽定",
+        "recycleDesc": "視清潔與材質⽽定",
+        "suggestion": "乾淨可送塑膠回收桶,髒污丟⼀般垃圾",
+        "remark": "⼀次性塑膠盤回收困難"
+    },
+    {
+        "name": "盤⼦（玻璃）",
+        "material": "玻璃",
+        "recycleTag": "可回收（完整）",
+        "recycleDesc": "可回收（完整）",
+        "suggestion": "完整玻璃盤可送玻璃回收,破碎請包好丟⼀般垃圾",
+        "remark": "都市/偏鄉皆適⽤"
+    },
+    {
+        "name": "盤⼦（紙）",
+        "material": "紙類 / 塗膜紙（PE塗膜4號）",
+        "recycleTag": "視材質⽽定",
+        "recycleDesc": "視材質⽽定",
+        "suggestion": "普通紙盤乾淨可回收；塗膜紙盤丟⼀般垃圾",
+        "remark": "⼀次性紙盤回收需依材質區分"
+    },
+    {
+        "name": "盤⼦（陶瓷）",
+        "material": "陶瓷 / 瓷器",
+        "recycleTag": "不建議家庭回收",
+        "recycleDesc": "不建議家庭回收",
+        "suggestion": "都市/偏鄉皆丟⼀般垃圾,破損請⽤紙包好",
+        "remark": "陶瓷盤回收困難,不可丟入玻璃回收"
+    },
+    {
+        "name": "眼鏡盒",
+        "material": "PP / 5號",
+        "recycleTag": "推薦",
+        "recycleDesc": "推薦",
+        "suggestion": "清洗後回收",
+        "remark": "都市 / 偏鄉皆可回收"
+    },
+    {
+        "name": "碗（塑膠）",
+        "material": "PP（5號）/ PS（6號）/ PE T（1號）",
+        "recycleTag": "視清潔與材質⽽定",
+        "recycleDesc": "視清潔與材質⽽定",
+        "suggestion": "乾淨可送塑膠回收桶,髒污丟⼀般垃圾",
+        "remark": "⼀次性塑膠碗回收困難"
+    },
+    {
+        "name": "碗（玻璃）",
+        "material": "玻璃",
+        "recycleTag": "可回收（完整）",
+        "recycleDesc": "可回收（完整）",
+        "suggestion": "完整玻璃碗可送玻璃回收,破碎請包好丟⼀般垃圾",
+        "remark": "都市/偏鄉皆適⽤"
+    },
+    {
+        "name": "碗（紙）",
+        "material": "紙類 / 塗膜紙（PE塗膜4號）",
+        "recycleTag": "視材質⽽定",
+        "recycleDesc": "視材質⽽定",
+        "suggestion": "普通紙碗乾淨可回收；塗膜紙碗丟⼀般垃圾",
+        "remark": "⼀次性紙碗回收需依材質區分"
+    },
+    {
+        "name": "碗（陶瓷）",
+        "material": "陶瓷 / 瓷器",
+        "recycleTag": "不建議家庭回收",
+        "recycleDesc": "不建議家庭回收",
+        "suggestion": "都市/偏鄉皆丟⼀般垃圾,破碎請⽤紙包好",
+        "remark": "陶瓷碗回收困難,不可丟入玻璃回收"
+    },
+    {
+        "name": "窗簾",
+        "material": "布料 / 塑膠零件",
+        "recycleTag": "不建議家庭回收",
+        "recycleDesc": "不建議家庭回收",
+        "suggestion": "破損或不⽤的窗簾建議交由⼤型布料回收或⼀般垃圾處理,不可直接丟入資源回收",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "筆套 / 筆袋",
+        "material": "塑膠 / 布料 / ⽪⾰",
+        "recycleTag": "視材質⽽定,布料與⽪⾰不可回收",
+        "recycleDesc": "視材質⽽定,布料與⽪⾰不可回收",
+        "suggestion": "可重複使⽤,壽命結束後布料與⽪⾰丟⼀般垃圾,塑膠部分視回收設施可回收",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "筆盒",
+        "material": "PP / 5號",
+        "recycleTag": "推薦",
+        "recycleDesc": "推薦",
+        "suggestion": "清洗後回收",
+        "remark": "都市 / 偏鄉皆可回收"
+    },
+    {
+        "name": "筆芯 / 替換芯",
+        "material": "塑膠管 / ⾦屬筆芯 / 墨⽔",
+        "recycleTag": "⾦屬部分可回收 / 塑膠與墨⽔不可回收",
+        "recycleDesc": "⾦屬部分可回收 / 塑膠與墨⽔不可回收",
+        "suggestion": "可重複使⽤筆芯,壽命結束後⾦屬部分投入⾦屬回收,塑膠與墨⽔丟⼀般垃圾",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "筆（蠟筆 / 麥克筆）",
+        "material": "蠟 / 塑膠 / 顏料 / 塑膠筆⾝",
+        "recycleTag": "不建議家庭回收",
+        "recycleDesc": "不建議家庭回收",
+        "suggestion": "不可回收,壽命結束後丟⼀般垃圾",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "筆（鉛筆 / 彩⾊鉛筆）",
+        "material": "⽊材 / ⽯墨 / 顏料",
+        "recycleTag": "⽊材與紙材可回收 / ⽯墨不可回收",
+        "recycleDesc": "⽊材與紙材可回收 / ⽯墨不可回收",
+        "suggestion": "⽊製鉛筆或彩⾊鉛筆如可拆下⽊材部分,可投入紙類回收；⽯墨及顏料部分丟⼀般垃圾",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "筷⼦（⼀次性塑膠）",
+        "material": "PP（聚丙烯,5號）/ PS（聚苯⼄烯,6號）",
+        "recycleTag": "不建議",
+        "recycleDesc": "不建議",
+        "suggestion": "都市/偏鄉皆丟⼀般垃圾",
+        "remark": "⼀次性塑膠筷⼦回收困難"
+    },
+    {
+        "name": "筷⼦（⽊製可重複使⽤）",
+        "material": "⽊材（硬⽊）",
+        "recycleTag": "可再利⽤ / ⼆⼿回收",
+        "recycleDesc": "可再利⽤ / ⼆⼿回收",
+        "suggestion": "清洗後⻑期使⽤,壽命結束後可丟⼀般垃圾",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "筷⼦（⽵製）",
+        "material": "天然⽵材",
+        "recycleTag": "可⾃然分解",
+        "recycleDesc": "可⾃然分解",
+        "suggestion": "可重複使⽤,壽命結束後丟⼀般垃圾或廚餘桶",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "⽿機殼（塑膠）",
+        "material": "塑膠（ABS / PC / TPU）",
+        "recycleTag": "不建議家庭回收",
+        "recycleDesc": "不建議家庭回收",
+        "suggestion": "塑膠⽿機殼不可回收,壽命結束後丟⼀般垃圾",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "⽿機殼（矽膠 / TPU柔性材質）",
+        "material": "矽膠 / TPU",
+        "recycleTag": "視回收設施⽽定",
+        "recycleDesc": "視回收設施⽽定",
+        "suggestion": "可重複使⽤,壽命結束後丟⼀般垃圾或視回收設施回收",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "⽿機線",
+        "material": "PVC / 3號",
+        "recycleTag": "不建議",
+        "recycleDesc": "不建議",
+        "suggestion": "丟棄或送電⼦回收",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "⽿機線",
+        "material": "塑膠外⽪ + ⾦屬線芯",
+        "recycleTag": "不建議家庭回收",
+        "recycleDesc": "不建議家庭回收",
+        "suggestion": "⽿機線不可回收,建議延⻑使⽤壽命,損壞後丟⼀般垃圾或送電⼦產品回收點",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "膠囊（明膠 / 動物性）",
+        "material": "明膠（動物來源）",
+        "recycleTag": "不建議回收",
+        "recycleDesc": "不建議回收",
+        "suggestion": "不可回收,使⽤後直接丟入⼀般垃圾或沖入⾺桶（依藥品安全指⽰）",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "膠囊（明膠 / 帶藥粉 / 膠囊外殼）",
+        "material": "明膠 + 藥粉 / 活性成分",
+        "recycleTag": "不建議回收",
+        "recycleDesc": "不建議回收",
+        "suggestion": "不可回收,含藥物殘留,使⽤後丟入⼀般垃圾或依藥品回收規範",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "膠囊（植物性 / HPMC）",
+        "material": "羥丙基甲基纖維素（HPMC）",
+        "recycleTag": "不建議回收",
+        "recycleDesc": "不建議回收",
+        "suggestion": "不可回收,使⽤後丟⼀般垃圾或依藥品指⽰處理",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "膠帶 / 透明膠帶",
+        "material": "塑膠膠帶 / 紙膠帶",
+        "recycleTag": "不建議回收 / ♻  紙膠帶視乾淨可回收",
+        "recycleDesc": "不建議回收 / ♻  紙膠帶視乾淨可回收",
+        "suggestion": "塑膠膠帶不可回收,紙膠帶乾淨可回收,髒污丟⼀般垃圾",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "膠⽔ / 膠棒",
+        "material": "塑膠瓶 / 塑膠棒芯 / 膠體",
+        "recycleTag": "不建議回收",
+        "recycleDesc": "不建議回收",
+        "suggestion": "不可回收,壽命結束後丟⼀般垃圾",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "螢光燈管 / 節能燈泡",
+        "material": "玻璃 + ⾦屬 + 汞微量",
+        "recycleTag": "需送⾄指定回收點",
+        "recycleDesc": "需送⾄指定回收點",
+        "suggestion": "不可丟⼀般垃圾,送⾄燈具回收站或超商燈泡回收箱",
+        "remark": "含微量汞,丟棄時需⼩⼼避免破裂與汞污染"
+    },
+    {
+        "name": "⾏動電源（整個）",
+        "material": "鋰電池 + 塑膠外殼（ABS / PC / PP） + 電⼦元件",
+        "recycleTag": "需送電⼦廢棄物回收",
+        "recycleDesc": "需送電⼦廢棄物回收",
+        "suggestion": "都市/偏鄉皆送⾄電⼦廢棄物回收站或指定回收點,勿丟⼀般垃圾",
+        "remark": "含鋰電池與電⼦元件,丟棄需注意安全"
+    },
+    {
+        "name": "衛⽣紙",
+        "material": "PP / 5號",
+        "recycleTag": "不建議",
+        "recycleDesc": "不建議",
+        "suggestion": "丟棄",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "袋⼦（塑膠）",
+        "material": "塑膠（PE / PP / LDPE / HDPE）",
+        "recycleTag": "不建議家庭回收（髒污）",
+        "recycleDesc": "不建議家庭回收（髒污）",
+        "suggestion": "乾淨塑膠袋可送塑膠回收,髒污丟⼀般垃圾",
+        "remark": "都市 / 偏鄉差異⼤"
+    },
+    {
+        "name": "袋⼦（布料）",
+        "material": "棉 / 尼龍 / 聚酯纖維",
+        "recycleTag": "可重複使⽤",
+        "recycleDesc": "可重複使⽤",
+        "suggestion": "清洗後⻑期使⽤,壽命結束後丟⼀般垃圾",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "袋⼦（紙）",
+        "material": "紙類",
+        "recycleTag": "可回收（乾淨）",
+        "recycleDesc": "可回收（乾淨）",
+        "suggestion": "乾淨紙袋可回收,髒污或塗膜紙袋丟⼀般垃圾",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "調味料罐（塑膠）",
+        "material": "塑膠（PE / PP / PS）",
+        "recycleTag": "視回收設施⽽定",
+        "recycleDesc": "視回收設施⽽定",
+        "suggestion": "乾淨塑膠罐可回收,髒污丟⼀般垃圾",
+        "remark": "都市 / 偏鄉差異⼤"
+    },
+    {
+        "name": "調味料罐（玻璃）",
+        "material": "玻璃",
+        "recycleTag": "可回收（乾淨）",
+        "recycleDesc": "可回收（乾淨）",
+        "suggestion": "乾淨玻璃罐可回收,髒污需清洗後再回收或丟⼀般垃圾",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "調味料罐（⾦屬）",
+        "material": "鐵 / 鋁",
+        "recycleTag": "可回收（乾淨）",
+        "recycleDesc": "可回收（乾淨）",
+        "suggestion": "乾淨⾦屬罐可回收,髒污丟⼀般垃圾",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "輪胎",
+        "material": "橡膠 + ⾦屬線圈 + 布料層",
+        "recycleTag": "不建議家庭回收",
+        "recycleDesc": "不建議家庭回收",
+        "suggestion": "報廢後交由專業輪胎回收或處理廠,不可⾃⾏丟棄",
+        "remark": "都市 / 偏鄉皆需透過專業回收處理"
+    },
+    {
+        "name": "運動⽔壺（塑膠,可重複使⽤）",
+        "material": "PC（聚碳酸酯,7號）、PP（聚丙烯,5號）",
+        "recycleTag": "可回收（視地⽅規定）",
+        "recycleDesc": "可回收（視地⽅規定）",
+        "suggestion": "都市：清洗後回收；偏鄉：若回收不便,丟⼀般垃圾",
+        "remark": "部分PC材質⽔壺含BP A,建議選擇安全材質"
+    },
+    {
+        "name": "醬包",
+        "material": "PE / 4號",
+        "recycleTag": "不建議",
+        "recycleDesc": "不建議",
+        "suggestion": "丟棄",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "鋁箔紙",
+        "material": "鋁箔",
+        "recycleTag": "不建議家庭回收",
+        "recycleDesc": "不建議家庭回收",
+        "suggestion": "使⽤後髒污的鋁箔紙不可回收,應丟⼀般垃圾；乾淨且無油污的鋁箔紙可送指定⾦屬回收點",
+        "remark": "都市 / 偏鄉皆適⽤,依設施回收"
+    },
+    {
+        "name": "鍋⼦（不沾塗層 / 特氟龍）",
+        "material": "鋁合⾦ + 不沾塗層（PTFE）",
+        "recycleTag": "不建議",
+        "recycleDesc": "不建議",
+        "suggestion": "都市/偏鄉皆丟⼀般垃圾,破損後勿強⾏回收",
+        "remark": "不沾塗層鍋回收困難,切勿丟入⾦屬回收"
+    },
+    {
+        "name": "鍋⼦（不鏽鋼）",
+        "material": "不鏽鋼",
+        "recycleTag": "可重複使⽤",
+        "recycleDesc": "可重複使⽤",
+        "suggestion": "⻑期使⽤,清洗後可持續使⽤",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "鍋⼦（鋁合⾦）",
+        "material": "鋁 / 鋁合⾦",
+        "recycleTag": "可回收⾦屬",
+        "recycleDesc": "可回收⾦屬",
+        "suggestion": "破損後送⾦屬回收,⻑期使⽤可延⻑壽命",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "鍋⼦（鑄鐵）",
+        "material": "鑄鐵",
+        "recycleTag": "可回收 / 重複使⽤",
+        "recycleDesc": "可回收 / 重複使⽤",
+        "suggestion": "定期保養後⻑期使⽤,破損或⽣鏽後可送⾦屬回收",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "鍋⼦（陶瓷 / 搪瓷）",
+        "material": "陶瓷 / 搪瓷",
+        "recycleTag": "不建議家庭回收",
+        "recycleDesc": "不建議家庭回收",
+        "suggestion": "破損請包好丟⼀般垃圾",
+        "remark": "陶瓷鍋回收困難"
+    },
+    {
+        "name": "鍋蓋",
+        "material": "玻璃 / 不鏽鋼 / 塑膠把⼿",
+        "recycleTag": "可重複使⽤（玻璃 / ⾦屬部分）",
+        "recycleDesc": "可重複使⽤（玻璃 / ⾦屬部分）",
+        "suggestion": "鍋蓋可清洗後⻑期使⽤,壽命結束後玻璃或⾦屬部分可回收,塑膠把⼿如不可分離丟⼀般垃圾",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "雨傘（塑膠傘布 / ⾦屬骨架）",
+        "material": "塑膠（PE / PU / PV C） / ⾦屬 / 布料⼿柄",
+        "recycleTag": "不建議家庭回收整把傘",
+        "recycleDesc": "不建議家庭回收整把傘",
+        "suggestion": "整把雨傘不可回收,壽命結束後丟⼀般垃圾；⾦屬骨架可視回收設施單獨回收",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "雨衣（⼀次性塑膠雨衣）",
+        "material": "塑膠（PE / EV A / PV C）",
+        "recycleTag": "不建議家庭回收",
+        "recycleDesc": "不建議家庭回收",
+        "suggestion": "不可回收,使⽤後丟⼀般垃圾",
+        "remark": "都市 / 偏鄉皆適⽤"
+    },
+    {
+        "name": "雨鞋 / 雨靴",
+        "material": "橡膠 / PV C / PU",
+        "recycleTag": "⼀般家庭不可回收",
+        "recycleDesc": "⼀般家庭不可回收",
+        "suggestion": "不可回收,壽命結束後丟⼀般垃圾或送給回收廠處理",
+        "remark": "都市 / 偏鄉皆適⽤"
+    }
+        ];
+
+        const itemsContainer = document.getElementById("items-container");
+        const searchInput = document.getElementById("search-input");
+        const searchBtn = document.getElementById("search-btn");
+        const clearBtn = document.getElementById("clear-btn");
+        const materialFilter = document.getElementById("material-filter");
+        const recycleFilter = document.getElementById("recycle-filter");
+        const descFilter = document.getElementById("desc-filter");   // ✅ 新增：說明下拉
+        const backToTopBtn = document.getElementById("back-to-top");        
+
+
+        // 依回收標籤決定 class
+        function getTagClass(tag) {
+            if (tag === "可回收") return "tag-recycle";
+            if (tag === "可重複使用") return "tag-reuse";
+            if (tag === "不建議回收") return "tag-no-recycle";
+            if (tag === "視情况可回收" || tag === "視情況可回收") return "tag-conditional";
+            return "tag-conditional";
+        }
+
+        // 建立一張卡片
+        function createItemCard(item) {
+            const card = document.createElement("article");
+            card.className = "item-card";
+            const tagClass = getTagClass(item.recycleTag);
+
+            card.innerHTML = `
+                <div class="item-header">
+                    <div class="item-name">${item.name}</div>
+                    <span class="recycle-tag ${tagClass}">
+                        ${item.recycleTag}
+                    </span>
+                </div>
+                <div class="item-details">
+                    <div class="detail-row">
+                        <div class="detail-label">材質</div>
+                        <div class="detail-content">${item.material}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">說明</div>
+                        <div class="detail-content">${item.recycleDesc}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">建議處理</div>
+                        <div class="detail-content">${item.suggestion}</div>
+                    </div>
+                </div>
+                <div class="item-remark">
+                    <strong>備註：</strong>${item.remark}
+                </div>
+            `;
+            return card;
+        }
+
+        // 沒有結果時顯示空狀態
+        function renderEmptyState() {
+            itemsContainer.innerHTML = "";
+            const empty = document.createElement("div");
+            empty.className = "empty-state";
+            empty.innerHTML = `
+            <i class="fas fa-search-minus"></i>
+            <h3 style="color:red;">目前沒有符合條件的物品</h3>
+            <p style="color:red;">可以試試簡化關鍵字（例如只輸入「瓶」或「杯」），或調整材質與可回收性的篩選條件。</p>
+            `;
+            itemsContainer.appendChild(empty);
+        }
+            // 把從 PDF 來的奇怪偏旁字，轉成正常中文字
+            function normalizeMaterial(str) {
+                if (!str) return "";
+                return str
+                    .replace(/⾦/g, "金")  // CJK Radical GOLD → 金
+                    .replace(/⽊/g, "木")  // CJK Radical WOOD → 木
+                    .replace(/⽤/g, "用")   // CJK Radical 用 → 用（解決「使⽤」）
+                    .replace(/情况/g, "情況") // 簡體 情况 → 繁體 情況
+                    .replace(/⻑/g, "長")   // CJK 長 → 長
+                    .replace(/⼀/g, "一");  // CJK 一 → 一
+            }
+
+        // 依搜尋與篩選條件篩選資料
+        function filterItems() {
+            const keyword = searchInput.value.trim().toLowerCase();
+            const materialVal = materialFilter.value;
+            const recycleVal = recycleFilter.value;
+            const descVal = descFilter ? descFilter.value : "all";  // ✅ 新增：說明的選項值
+
+            const filtered = items.filter(item => {
+                const haystack = (
+                    item.name + " " +
+                    item.material + " " +
+                    item.suggestion + " " +
+                    item.remark
+                ).toLowerCase();
+
+                // 關鍵字（若有）
+                if (keyword && !haystack.includes(keyword)) return false;
+                
+
+                // 材質（需先 normalize）
+                const normalizedMaterial = normalizeMaterial(item.material);
+                const normalizedMaterialVal = normalizeMaterial(materialVal);
+                if (materialVal !== "all" && !normalizedMaterial.includes(materialVal)) {
+                    return false;
+                }
+                // 材質（用包含即可，因為很多是「塑膠/金屬」這種）
+                // if (materialVal !== "all" && !item.material.includes(materialVal)) return false;
+
+                // 可回收性
+                //if (recycleVal !== "all" && item.recycleTag !== recycleVal) return false;
+                //if (recycleVal !== "all" && !item.recycleTag.includes(recycleVal)) return false;
+                // 可回收性（也做 normalize，處理 ⽤ / 情况 等怪字）
+                const normalizedRecycleTag = normalizeMaterial(item.recycleTag);
+                const normalizedRecycleVal = normalizeMaterial(recycleVal);
+                if (recycleVal !== "all" && !normalizedRecycleTag.includes(normalizedRecycleVal)) {
+                    return false;
+                }           
+                // 說明（處理方式）篩選
+                let sPass = true;
+                if (descVal !== "all") {
+
+                    // 把 建議 + 備註 + 回收標示 + 回收說明 都串在一起做關鍵字判斷
+                    const text = normalizeMaterial(
+                        item.suggestion + " " +
+                        item.remark + " " +
+                        item.recycleTag + " " +
+                        item.recycleDesc
+                    );
+
+                    switch (descVal) {
+                        case "reuse":  // 可重複使用
+                            if (!text.includes("重複使用")) sPass = false;
+                            break;
+
+                        case "general-trash":  // 丟一般垃圾
+                            if (!(text.includes("丟一般垃圾") || text.includes("丟⼀般垃圾"))) sPass = false;
+                            break;
+
+                        case "clean-recycle":  // 清洗後再回收
+                            if (!(text.includes("清洗後回收") || text.includes("清洗後可回收"))) sPass = false;
+                            break;
+
+                        case "e-waste":  // 電子廢棄物/指定回收點
+                            if (
+                                !(
+                                    text.includes("電子廢棄物") ||
+                                    text.includes("電⼦廢棄物") ||
+                                    text.includes("指定回收點")
+                                )
+                            ) sPass = false;
+                            break;
+
+                        case "conditional":  // 視回收設施/視情況
+                            if (
+                                !(
+                                    text.includes("視回收設施") ||
+                                    text.includes("視情況") ||
+                                    text.includes("視布料回收設施")
+                                )
+                            ) sPass = false;
+                            break;
+
+                        case "no-home-recycle":  // 不建議家庭自行回收
+                            if (
+                                !(
+                                    text.includes("不建議家庭回收") ||
+                                    text.includes("不建議家庭回收（髒污）") ||
+                                    text.includes("一般家庭不可回收")
+                                )
+                            ) sPass = false;
+                            break;
+                    }
+                }
+                if (!sPass) return false;
+
+
+                return true;
+            });
+
+
+            renderItems(filtered);
+        }
+
+        // 把結果渲染到畫面上
+        function renderItems(list) {
+            itemsContainer.innerHTML = "";
+            if (!list.length) {
+                renderEmptyState();
+                return;
+            }
+            list.forEach(item => {
+                itemsContainer.appendChild(createItemCard(item));
+            });
+        }
+
+        // 清除搜尋與篩選
+        function clearFilters() {
+            searchInput.value = "";
+            materialFilter.value = "all";
+            recycleFilter.value = "all";
+            renderItems(items);
+        }
+
+        // 回到頂部
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // 事件綁定
+        searchBtn.addEventListener("click", filterItems);
+        clearBtn.addEventListener("click", clearFilters);
+        materialFilter.addEventListener("change", filterItems);
+        recycleFilter.addEventListener("change", filterItems);
+        descFilter.addEventListener("change", filterItems);  // ✅ 新增
+
+
+        searchInput.addEventListener("keyup", (e) => {
+            if (e.key === "Enter") {
+                filterItems();
+            }
+        });
+
+        backToTopBtn.addEventListener("click", scrollToTop);
+
+        window.addEventListener("scroll", () => {
+            if (window.scrollY > 280) {
+                backToTopBtn.classList.add("show");
+            } else {
+                backToTopBtn.classList.remove("show");
+            }
+        });
+
+        // 頁面載入時先顯示全部
+        //renderItems(items);
+        renderItems([]);
+    </script>
+</body>
+</html>
+
